@@ -422,7 +422,7 @@
     if (incCats.length) {
       const imax = incByCat[incCats[0]];
       h += '<section class="card small"><h2>מאיפה הגיע הכסף</h2>' + incCats.map(function (c) {
-        return '<div class="bar-row"><div class="head"><span>' + emoji(c) + ' ' + esc(c) + '</span><span class="num income">' + fmt(incByCat[c]) + ' ₪</span></div>' +
+        return '<div class="bar-row"><div class="head"><span>' + esc(emoji(c)) + ' ' + esc(c) + '</span><span class="num income">' + fmt(incByCat[c]) + ' ₪</span></div>' +
           bar(incByCat[c], imax, 'inc') + '</div>';
       }).join('') + '</section>';
     }
@@ -430,7 +430,7 @@
     const top = curExp.slice().sort(function (a, b) { return b.amount - a.amount; }).slice(0, 3);
     if (top.length) {
       h += '<section class="card"><h2>ההוצאות הכי גדולות</h2><ol class="toplist">' + top.map(function (t) {
-        return '<li><span>' + emoji(t.cat) + ' ' + esc(t.desc || t.cat) + '</span><span class="num">' + fmt(t.amount) + ' ₪</span></li>';
+        return '<li><span>' + esc(emoji(t.cat)) + ' ' + esc(t.desc || t.cat) + '</span><span class="num">' + fmt(t.amount) + ' ₪</span></li>';
       }).join('') + '</ol></section>';
     }
     return h;
@@ -473,7 +473,7 @@
       const d = prevByCat && s.cats.length === 1 && prevByCat[s.label]
         ? '<span class="delta">' + deltaText(s.value, prevByCat[s.label], 'מהחודש הקודם') + '</span>' : '';
       return '<li><i class="dot" data-c="' + s.color + '" aria-hidden="true"></i>' +
-        '<span class="lname">' + (s.cats.length === 1 ? emoji(s.label) + ' ' : '') + esc(s.label) + d + '</span>' +
+        '<span class="lname">' + (s.cats.length === 1 ? esc(emoji(s.label)) + ' ' : '') + esc(s.label) + d + '</span>' +
         '<span class="pct">' + Math.round(s.value / total * 100) + '%</span>' +
         '<span class="num">' + fmt(s.value) + ' ₪</span></li>';
     }).join('') + '</ul>';
@@ -498,7 +498,7 @@
       }
       const cls = isExp(t) ? 'expense' : 'income';
       h += '<button type="button" class="tx" data-act="edit" data-v="' + esc(t.id) + '">' +
-        '<span class="e" aria-hidden="true">' + emoji(t.cat) + '</span>' +
+        '<span class="e" aria-hidden="true">' + esc(emoji(t.cat)) + '</span>' +
         '<span class="main"><span class="t">' + esc(t.desc || t.cat) + '</span><span class="muted">' + esc(t.cat) +
         (t.pay === FIXED_MARK ? ', 🔁 קבועה' : '') + '</span></span>' +
         '<span class="amt ' + cls + '" dir="ltr">' + (isExp(t) ? '−' : '+') + fmt(t.amount) + ' ₪</span></button>';
@@ -521,7 +521,7 @@
     h += '<p class="note">לחצי על הוצאה קבועה כדי לשנות או למחוק</p>';
     list.forEach(function (f) {
       h += '<button type="button" class="tx" data-act="editFixed" data-v="' + esc(f.id) + '">' +
-        '<span class="e" aria-hidden="true">' + emoji(f.cat) + '</span>' +
+        '<span class="e" aria-hidden="true">' + esc(emoji(f.cat)) + '</span>' +
         '<span class="main"><span class="t">' + esc(f.name) + '</span>' +
         '<span class="muted">כל חודש ב-' + f.day + (f.dayGiven ? '' : ' (ברירת מחדל)') + ', ' + esc(f.cat) + '</span></span>' +
         '<span class="amt">' + fmt(f.amount) + ' ₪</span></button>';
@@ -593,9 +593,13 @@
       }).join('') + '</div>' +
       '<button type="button" class="btn secondary" data-act="newCat">➕ קטגוריה חדשה</button>' +
       '</section>' +
+      '<section class="card">' +
+      '<h2>הוספה למסך הבית</h2>' +
+      '<p class="muted">באייפון פותחים את האתר ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), בוחרים "הוסף למסך הבית" ואז "הוסף". מכאן נכנסים מהאייקון "הכסף שלי".</p>' +
+      '</section>' +
       '<section class="card quiet">' +
       '<h2>המכשיר הזה</h2>' +
-      '<p class="muted">ההוצאות וההכנסות נשמרות רק בטלפון הזה. אין שרת, אין חשבון, ואף אחד אחר לא רואה אותן.</p>' +
+      '<p class="muted">ההוצאות וההכנסות נשמרות רק בטלפון הזה, בדפדפן עצמו. אין שרת, אין חשבון, אין גיליון, ואף אחד אחר לא רואה אותן.</p>' +
       '<button type="button" class="btn secondary" data-act="wipe">מחיקת כל הנתונים מהמכשיר</button>' +
       '</section>';
   }

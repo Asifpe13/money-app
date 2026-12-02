@@ -2,45 +2,42 @@
 <html lang="he" dir="rtl" translate="no">
 <head>
   <meta charset="utf-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#173b31">
+  <meta name="theme-color" content="#f6d3dd">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="מעטפות">
+  <meta name="apple-mobile-web-app-title" content="הכסף שלי">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="מעטפות: מעקב מתנות כספיות באירועים. הנתונים נשמרים רק במכשיר.">
+  <meta name="description" content="אפליקציה אישית למעקב אחרי הוצאות והכנסות.">
   <meta name="robots" content="noindex, nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>מעטפות</title>
+  <title>הכסף שלי</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
-    <main id="view" tabindex="-1"></main>
-    <nav class="nav" id="nav" aria-label="ניווט">
-      <button type="button" data-nav="home">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
-        בית
-      </button>
-      <button type="button" data-nav="list">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></svg>
-        מעטפות
-      </button>
-      <button type="button" data-nav="people">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.5 19"/><path d="M14 14.6c1.6-.4 3.2.2 4.2 1.6.6.9.9 1.8.9 2.8"/></svg>
-        אנשים
-      </button>
-      <button type="button" data-nav="add" class="nav-add" aria-label="מעטפה חדשה">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
-        חדש
-      </button>
-    </nav>
-  </div>
+  <header class="top">
+    <h1>הכסף שלי</h1>
+    <button id="refresh" class="icon-btn" aria-label="רענון">⟳</button>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabs" aria-label="ניווט">
+    <button data-tab="add" class="tab"><span aria-hidden="true">➕</span>הוספה</button>
+    <button data-tab="summary" class="tab"><span aria-hidden="true">📊</span>סיכום</button>
+    <button data-tab="history" class="tab"><span aria-hidden="true">🧾</span>היסטוריה</button>
+    <button data-tab="fixed" class="tab"><span aria-hidden="true">🔁</span>קבועות</button>
+    <button data-tab="goals" class="tab"><span aria-hidden="true">⚙️</span>הגדרות</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="dlg"></dialog>
+
   <noscript>צריך להפעיל JavaScript כדי להשתמש באפליקציה.</noscript>
   <script src="app.js"></script>
 </body>
